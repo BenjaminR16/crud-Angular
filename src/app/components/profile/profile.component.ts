@@ -15,25 +15,30 @@ export class ProfileComponent implements OnInit {
   protected userService = inject(UserService)
   protected router = inject(Router)
 
-
-
   nombre = signal<string>('')
   email = signal<string>('')
   id = signal<number>(0)
 
   // useEffect es igual que ngOnInit
-  ngOnInit(): void {
+  //ngOnInit esta palabra esta reservada
+  async ngOnInit() {
     const token = localStorage.getItem("token")
     if (!token) {
       this.router.navigate(["/login"])
       return
     }
 
-    const decode = jwtDecode<{ nombre: string; email: string; id: number }>(token)
-    this.nombre.set(decode.nombre)
-    console.log(this.nombre())
-    this.email.set(decode.email)
-    this.id.set(decode.id)
+    try {
+
+      const user = await this.userService.profileService()
+
+      this.nombre.set(user.nombre)
+      this.email.set(user.email)
+      this.id.set(user.id)
+
+    } catch {
+      this.router.navigate(['/login'])
+    }
   }
 
 }

@@ -18,9 +18,16 @@ export class UserService {
         }
     }
 
-    async profileService(email: string) {
+    async profileService() {
         try {
-            const response = await this.axios.api.post(`/users/profile`, { email });
+            const token = localStorage.getItem("token")
+            const response = await this.axios.api.post("/users/profile", {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                })
+
             return response.data;
         } catch (e) {
             console.log('Error en profile:', e);
