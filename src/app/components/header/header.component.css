@@ -1,0 +1,16 @@
+header {
+    display: flex;
+    align-items: center;
+}
+
+
+.links {
+    margin: auto;
+    display: flex;
+    gap: 80px;
+}
+
+.links a {
+    text-decoration: none;
+    color: black;
+}

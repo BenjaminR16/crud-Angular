@@ -1,0 +1,38 @@
+<main class="login-screen">
+    <section class="login-card">
+        <div class="login-header">
+            <span class="login-badge">Mayo</span>
+            <h1>Inicia sesión</h1>
+            <p>Accede a tu cuenta para ver tu perfil y tus datos.</p>
+        </div>
+
+        <form [formGroup]="formulario" class="login-form" (submit)="onSubmit()">
+            <label class="login-label">
+                Correo electrónico
+                <input type="email" name="email" formControlName="email" placeholder="tucorreo@ejemplo.com"
+                    autocomplete="email" />
+            </label>
+
+            <label class="login-label">
+                Contraseña
+                <input type="password" name="password" formControlName="password" placeholder="Tu contraseña"
+                    autocomplete="current-password" />
+            </label>
+
+            <div class="login-actions">
+                <label class="login-remember">
+                    <input type="checkbox" name="remember" formControlName="remember" />
+                    Recuérdame
+                </label>
+
+                <button class="login-submit" type="submit">
+                    {{ loading ? 'Entrando...' : 'Entrar' }}
+                </button>
+            </div>
+
+            @if (error(); as err) {
+            <p class="login-error">{{ err }}</p>
+            }
+        </form>
+    </section>
+</main>
