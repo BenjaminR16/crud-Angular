@@ -6,7 +6,7 @@
             <p>Accede a tu cuenta para ver tu perfil y tus datos.</p>
         </div>
 
-        <form [formGroup]="formulario" class="login-form" (submit)="onSubmit()">
+        <form [formGroup]="formulario" class="login-form" (submit)="enviar()">
             <label class="login-label">
                 Correo electrónico
                 <input type="email" name="email" formControlName="email" placeholder="tucorreo@ejemplo.com"

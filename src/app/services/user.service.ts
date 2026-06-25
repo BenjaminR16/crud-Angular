@@ -5,25 +5,36 @@ import { AxiosService } from './axios.service';
     providedIn: 'root',
 })
 export class UserService {
-    protected api = inject(AxiosService)
+    private axios = inject(AxiosService)
 
-    loginService(email: string, password: string) {
+    async loginService(email: string, password: string) {
         const playload = { email, password }
-        return this.api.api.post(`/users/login`, playload)
-            .then((response) => response.data)
-            .catch(e => {
-                console.log('Error en login:', e)
-                throw e
-            })
+        try {
+            const response = await this.axios.api.post(`/users/login`, playload);
+            return response.data;
+        } catch (e) {
+            console.log('Error en login:', e);
+            throw e;
+        }
     }
 
-    profileService(email: string) {
-        const payload = { email }
-        return this.api.api.post(`/users/profile`, payload)
-            .then((response) => response.data)
-            .catch(e => {
-                console.log('Error en profile:', e)
-                throw e
-            })
+    async profileService(email: string) {
+        try {
+            const response = await this.axios.api.post(`/users/profile`, { email });
+            return response.data;
+        } catch (e) {
+            console.log('Error en profile:', e);
+            throw e;
+        }
+    }
+
+    async createCheckoutSession() {
+        try {
+            const response = await this.axios.api.post('/create-checkout-session', {});
+            return response.data;
+        } catch (error) {
+            console.error('Error Stripe:', error);
+            throw error;
+        }
     }
 }

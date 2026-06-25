@@ -13,7 +13,6 @@ export class AxiosService {
     });
 
 
-
     interceptor() {
         this.api.interceptors.request.use(
             (config) => {
@@ -44,6 +43,7 @@ export class AxiosService {
                 return Promise.reject(error)
             }
         )
+
 
     }
 

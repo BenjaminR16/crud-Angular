@@ -34,7 +34,7 @@ export class LoginComponent {
     }
   }
 
-  async onSubmit(): Promise<void> {
+  async enviar() {
     const email = this.formulario.value.email ?? '';
     const password = this.formulario.value.password ?? '';
 

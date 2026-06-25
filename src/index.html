@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <title>CrudAngular</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe('pk_test_51TmAcUBFCu9h5O6ogK5FY1HX3tkOJ6D1vKfiTXIlKXF9AOS11yG11kyndCAEWphCRp7DjsLx8PduQPhsHP5adaE20061J9w2zi')
+    const elements = stripe.elements()
+  </script>
 </head>
+
 <body>
   <app-root></app-root>
 </body>
+
 </html>
